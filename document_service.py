@@ -1,6 +1,7 @@
 
 import hashlib
 import time
+import os
 from pathlib import Path
 
 from google.genai.errors import ClientError
@@ -8,8 +9,11 @@ from pypdf import PdfReader
 
 from rag_service import client, collection
 
-DOCUMENTS_DIR = Path("documents")
-DOCUMENTS_DIR.mkdir(exist_ok=True)
+DOCUMENTS_DIR = Path(
+    os.getenv("DOCUMENTS_DIR", "documents")
+)
+
+DOCUMENTS_DIR.mkdir(parents=True, exist_ok=True)
 
 MAX_FILE_SIZE = 20 * 1024 * 1024  # 20 MB
 CHUNK_SIZE = 1000

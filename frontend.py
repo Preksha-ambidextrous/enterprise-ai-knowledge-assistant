@@ -1,4 +1,5 @@
 import datetime
+import os
 import requests
 import streamlit as st
 
@@ -13,7 +14,14 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-BASE_URL = "http://127.0.0.1:8000"
+try:
+    BASE_URL = st.secrets["API_BASE_URL"].rstrip("/")
+except Exception:
+    BASE_URL = os.getenv(
+        "API_BASE_URL",
+        "http://127.0.0.1:8000"
+    ).rstrip("/")
+    
 ASK_URL = f"{BASE_URL}/ask"
 HEALTH_URL = f"{BASE_URL}/health"
 DOCUMENTS_URL = f"{BASE_URL}/documents"
@@ -277,7 +285,7 @@ with st.sidebar:
                         st.write("Generating embeddings and indexing...")
 
                         response = requests.post(
-                            "http://127.0.0.1:8000/upload",
+                            UPLOAD_URL,
                             files={
                                 "file": (
                                     uploaded_file.name,

@@ -2,6 +2,7 @@
 import os
 import time
 import math
+from pathlib import Path
 
 from dotenv import load_dotenv
 from google import genai
@@ -21,11 +22,15 @@ if not api_key:
 
 client = genai.Client(api_key=api_key)
 
+CHROMA_DB_DIR = os.getenv("CHROMA_DB_DIR", "./chroma_db")
+
+Path(CHROMA_DB_DIR).mkdir(parents=True, exist_ok=True)
+
 chroma_client = chromadb.PersistentClient(
-    path="./chroma_db"
+    path=CHROMA_DB_DIR
 )
 
-collection = chroma_client.get_collection(
+collection = chroma_client.get_or_create_collection(
     name="employee_handbook"
 )
 
